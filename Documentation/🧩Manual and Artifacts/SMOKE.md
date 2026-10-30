@@ -4,12 +4,12 @@ Is `EDITOR.simulator.SPICE` deployed? Written by `.apk.scripts/smoke.py` from th
 
 ← [Wiki home](../README.md)
 
-**❌ FAIL** — 0/1 checks, since 2026-10-30 13:06 EDT
+**✅ PASS** — 1/1 checks, since 2026-10-30 13:06 EDT
 
 | Check | Target | Result | Detail |
 |---|---|---|---|
-| pushed | [APK.softapp.EDITOR.simulator.SPICE](https://github.com/LikeDotAudio/APK.softapp.EDITOR.simulator.SPICE.git) | ❌ | 1 commit(s) not pushed |
+| pushed | [APK.softapp.EDITOR.simulator.SPICE](https://github.com/LikeDotAudio/APK.softapp.EDITOR.simulator.SPICE.git) | ✅ | HEAD is on origin |
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/EDITORS/EDITOR.simulator.SPICE`
 
-<!-- smoke:sig 590854b1a28b since 2026-10-30 13:06 EDT -->
+<!-- smoke:sig 0fbfa2214dcb since 2026-10-30 13:06 EDT -->

@@ -14,5 +14,5 @@ The documentation for `EDITOR.simulator.SPICE`, in the same lanes as the APK.aud
 <!-- /wiki:lanes -->
 
 <!-- wiki:smoke -->
-**Smoke test** — ❌ FAIL 0/1 since 2026-10-30 13:06 EDT — [results](%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+**Smoke test** — ✅ PASS 1/1 since 2026-10-30 13:06 EDT — [results](%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
