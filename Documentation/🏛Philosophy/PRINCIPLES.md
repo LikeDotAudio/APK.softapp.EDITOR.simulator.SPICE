@@ -54,12 +54,12 @@ for a bus plugin that does not exist yet.
   `tokio` and `serde` dependencies in `Cargo.toml` are unused.
 - `Cargo.toml:7` reaches `../../../../POD.THICK/NODE.BareMetal/SRC/contracts/rust`, so the crate
   builds only inside an APK.audio checkout, not from this repository alone.
-- `CONTRACTS.md` points at `APK:PODS/contracts` and `./.apk.scripts/check.sh comprotocols`;
-  neither exists. The contracts live at the monorepo root `contracts/` and in
-  `PODS/POD.THICK/NODE.BareMetal/SRC/contracts/`, and there is no `check.sh`.
-- `conftest.py` says the tests are registered in `.apk.scripts/check.sh` as `spice-io`,
-  `spice-kicad` and `spice-ngspice`. That script is gone, and `.apk.scripts/smoke.ini` does not
-  list this module, so nothing runs the suite automatically.
+- `CONTRACTS.md` points at `APK:PODS/contracts`, which does not exist. The contracts live at
+  the monorepo root `contracts/` and in `PODS/POD.THICK/NODE.BareMetal/SRC/contracts/`, and
+  nothing validates this module against them (it has no `config.ini` for the validator to lint).
+- `conftest.py` records that the tests were once three lanes of the old `.apk.scripts/check.sh`
+  (`spice-io`, `spice-kicad`, `spice-ngspice`). Those lanes are retired, and
+  `.apk.scripts/smoke.ini` does not list this module, so nothing runs the suite automatically.
 - `CapturePoint.cp_id` (`signal_path.py:386`) is a free string that does not resolve to the live
   capture-point ids; its own docstring says the two id spaces have not been joined.
 - `examples/av_matrix.py:39` writes into `out/` beside the module, and the repository has no

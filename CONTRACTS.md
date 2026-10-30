@@ -32,7 +32,11 @@ APK.audio/System/Protocols/SIMULATION:engine:SPICE/outgoing/{command,enable,self
 ---
 
 ## 🛡️ Enforced Verification
-Run the system contracts validator:
+Nothing validates this module against the contracts today. The monorepo's contracts
+validator (`npm run validate` in the root `contracts/`) lints every `PODS/` `config.ini`
+topic, and this module has no `config.ini` and publishes nothing (see the wiki's
+PRINCIPLES.md). The root `check.sh comprotocols` lane this file used to name now tests only
+the AES70 crate. What does run here is the module's own suite:
 ```bash
-./.apk.scripts/check.sh comprotocols
+python3 -m pytest -m "not needs_kicad and not needs_ngspice"
 ```

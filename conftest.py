@@ -7,8 +7,10 @@
 Thirty-five tests prove the strongest claims this engine makes -- byte-identical
 `.cir` round trips, 21 cards surviving KiCad, both decks solving to identical
 peaks on ngspice -- and none of them ran unless somebody remembered to. Work
-that is verified only by hand is verified once, so they are registered in
-`.apk.scripts/check.sh`.
+that is verified only by hand is verified once, so they were registered in the
+old `.apk.scripts/check.sh` as three lanes. That orchestrator was deleted in
+2240c51e5 and nothing runs the suite automatically now; the split below is the
+same one to run by hand.
 
 Registering them needed a split. Two thirds of the suite is pure Python and the
 pure-Python geometric reader; the rest wants a real `ngspice` or a real
@@ -17,9 +19,9 @@ commit. `sql-connection` set the precedent -- a check needing an external thing
 is advisory, its sibling that needs nothing is blocking -- and the same split
 applies here:
 
-    check.sh spice-io        blocking   -m "not needs_kicad and not needs_ngspice"
-    check.sh spice-kicad     advisory   -m needs_kicad
-    check.sh spice-ngspice   advisory   -m needs_ngspice
+    spice-io        blocking   pytest -m "not needs_kicad and not needs_ngspice"
+    spice-kicad     advisory   pytest -m needs_kicad
+    spice-ngspice   advisory   pytest -m needs_ngspice
 
 The trap that was worth avoiding is a single `spice` project that skips whole
 when one binary is missing: that turns the pure-Python two thirds into a check
@@ -62,7 +64,7 @@ def pytest_collection_modifyitems(items):
 
 
 def missing_binaries():
-    """Which of the two are not on PATH. Used by check.sh to say why it skipped."""
+    """Which of the two are not on PATH -- why an advisory run skipped."""
     return [name for name, (_, exe) in _BINARY.items() if shutil.which(exe) is None]
 
 

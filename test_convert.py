@@ -6,8 +6,8 @@ only one with no test at all.
 
 Everything here is pure Python: `--info` reaches its answer without a solver
 (1.1 s on the research decks), and the SPICE reader and writer need no binaries.
-So this file carries no `REQUIRES` and lands in the BLOCKING `spice-io` lane
-rather than behind `needs_ngspice` or `needs_kicad`.
+So this file carries no `REQUIRES` and lands in the BLOCKING `spice-io` split
+(see conftest.py) rather than behind `needs_ngspice` or `needs_kicad`.
 
 The load-bearing case is `test_describe_reports_an_unterminated_destination`: F1 is
 the finding this whole engine exists around, and `--info` is the cheapest place
