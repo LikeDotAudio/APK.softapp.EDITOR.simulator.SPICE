@@ -60,12 +60,6 @@ for a bus plugin that does not exist yet.
 - `conftest.py` says the tests are registered in `.apk.scripts/check.sh` as `spice-io`,
   `spice-kicad` and `spice-ngspice`. That script is gone, and `.apk.scripts/smoke.ini` does not
   list this module, so nothing runs the suite automatically.
-- The research prototypes are referenced as `../Node rendering - ki cad/`
-  (`netlist_to_dxf.py:12`, `signal_path.py:28`, `test_spice_engine.py:15`) and
-  `../../Node rendering - ki cad/` (`examples/av_matrix.py:10`). That folder is now
-  `PODS/POD.THICK/DATA/DATA.KICAD/SRC/Research/Node rendering - ki cad`.
-- `test_io_roundtrip.py:39` builds the same stale path, so the research-netlist test
-  (`test_io_roundtrip.py:222`) is always skipped and never fails.
 - `CapturePoint.cp_id` (`signal_path.py:386`) is a free string that does not resolve to the live
   capture-point ids; its own docstring says the two id spaces have not been joined.
 - `examples/av_matrix.py:39` writes into `out/` beside the module, and the repository has no

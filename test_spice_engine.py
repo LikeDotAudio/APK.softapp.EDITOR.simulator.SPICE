@@ -12,7 +12,7 @@ out of the same solver the bench work will use.
     python3 test_spice_engine.py
 
 Several of these are regressions against defects found in the first research
-prototype under ../Node rendering - ki cad/. Each one names the defect it pins.
+prototype under PODS/POD.THICK/DATA/DATA.KICAD/SRC/Research/Node rendering - ki cad/. Each one names the defect it pins.
 """
 
 import math

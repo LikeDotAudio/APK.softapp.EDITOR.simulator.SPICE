@@ -7,7 +7,7 @@
 Author: Anthony P. Kuzub (i @ Like . audio)
 
 Rebuilds the two-stage video matrix from
-    ../../Node rendering - ki cad/Audio and Video Matrix.cir
+    PODS/POD.THICK/DATA/DATA.KICAD/SRC/Research/Node rendering - ki cad/Audio and Video Matrix.cir
 as a terminated signal path, and grades it with limits instead of eyeballing a
 waveform.
 

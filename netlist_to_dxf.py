@@ -9,7 +9,7 @@ Author: Anthony P. Kuzub (i @ Like . audio)
 Turns a Plant into a real, layered DXF that LibreCAD / AutoCAD / KiCad can open.
 
 Two things it does that the browser prototypes in
-../Node rendering - ki cad/Spice to dxf*.htm do not:
+PODS/POD.THICK/DATA/DATA.KICAD/SRC/Research/Node rendering - ki cad/Spice to dxf*.htm do not:
 
   1. It emits a TABLES section defining the layers. Prototypes wrote colour only
      as entity group-code 62 with every entity on layer "0", so the drawing

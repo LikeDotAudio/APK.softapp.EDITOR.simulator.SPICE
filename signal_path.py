@@ -25,7 +25,7 @@ Model hierarchy:
     Plant     -- every Path plus its control voltages; emits one netlist.
 
 Three things this fixes versus the first research prototype
-(see ../Node rendering - ki cad/Audio and Video Matrix.cir):
+(see PODS/POD.THICK/DATA/DATA.KICAD/SRC/Research/Node rendering - ki cad/Audio and Video Matrix.cir):
 
     1. TERMINATION IS MANDATORY. An ideal SW with Roff=1G feeding an *unloaded*
        node still passes ~100% of the signal -- an open-circuit divider divides

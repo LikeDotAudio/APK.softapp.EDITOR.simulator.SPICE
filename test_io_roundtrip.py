@@ -36,7 +36,10 @@ from spice_io import (Card, Deck, _to_float, deck_to_plant,  # noqa: E402
 
 HAVE_KICAD = shutil.which(os.environ.get("KICAD_CLI", "kicad-cli")) is not None
 HAVE_NGSPICE = shutil.which("ngspice") is not None
-RESEARCH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+# The research prototypes live in the KiCad data stack now; this file sits at
+# PODS/POD.THIN/Softapps/EDITORS/EDITOR.simulator.SPICE, four rungs below PODS/.
+RESEARCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
+                        "POD.THICK", "DATA", "DATA.KICAD", "SRC", "Research",
                         "Node rendering - ki cad")
 
 
