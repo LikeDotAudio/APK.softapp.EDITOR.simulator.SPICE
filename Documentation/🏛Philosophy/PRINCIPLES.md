@@ -45,8 +45,8 @@ for a bus plugin that does not exist yet.
 
 ## Where it breaks them
 
-- `display.json` names `"app": "index.html"`, and there is no `index.html`. Under Softapps the
-  launcher ignores `app` and opens the first entry marker it finds, which here is `Cargo.toml`; the
+- There is no page: `display.json` names no `app` (it once named a missing `index.html`), so the
+  launcher opens the first entry marker it finds, which here is `Cargo.toml`; the
   web server answers `.toml` with 404. The softapp has no page a browser can open.
 - `src/main.rs` only prints a line. `CONTRACTS.md` describes a bus mailbox under
   `APK.audio/System/Protocols/SIMULATION:engine:SPICE/` (`state`, `telemetry`, `command`, …), but

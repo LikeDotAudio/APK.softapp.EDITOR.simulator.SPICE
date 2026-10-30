@@ -5,8 +5,8 @@
 The OS lists Softapps from `PODS/POD.THIN/OS/system/project-apps.json`, which `walk_project()`
 (`PODS/POD.THIN/WEB.OsApi/SRC/server.py:3842`) builds from the checkout. Under Softapps that walker
 reads `name`, `icon`, `description` and `requires` from `display.json` and opens `entry` if it is
-declared, otherwise the first file in `APP_ENTRY_MARKERS` (`server.py:3814`). `app` is inert there
-(`server.py:2758`). This module declares no `entry`, so it is listed as a `rust` app opening
+declared, otherwise the first file in `APP_ENTRY_MARKERS`. This module has no page, so it declares no
+`entry` and no `app`, so it is listed as a `rust` app opening
 `Cargo.toml`, which web-static does not serve. In practice it is used from a shell.
 
 From this folder, with Python 3 and optionally `ngspice` and `kicad-cli` on PATH:

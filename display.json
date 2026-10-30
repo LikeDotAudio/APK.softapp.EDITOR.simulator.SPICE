@@ -2,6 +2,5 @@
   "name": "SPICE Simulator",
   "icon": "\u26a1",
   "description": "SPICE circuit simulation environment.",
-  "app": "index.html",
   "requires": {"plugins": [], "services": []}
 }
