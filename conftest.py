@@ -9,8 +9,8 @@ Thirty-five tests prove the strongest claims this engine makes -- byte-identical
 peaks on ngspice -- and none of them ran unless somebody remembered to. Work
 that is verified only by hand is verified once, so they were registered in the
 old `.apk.scripts/check.sh` as three lanes. That orchestrator was deleted in
-2240c51e5 and nothing runs the suite automatically now; the split below is the
-same one to run by hand.
+2240c51e5; the same three lanes are now this folder's own `./check.sh`, one
+command to run before pushing (nothing runs it for you).
 
 Registering them needed a split. Two thirds of the suite is pure Python and the
 pure-Python geometric reader; the rest wants a real `ngspice` or a real

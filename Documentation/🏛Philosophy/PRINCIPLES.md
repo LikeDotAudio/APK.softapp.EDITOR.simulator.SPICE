@@ -5,8 +5,8 @@ points, matrix crosspoints, a device under test, a terminated destination) can b
 then simulated, drawn and graded from that one description. A circuit has three representations
 here: an ngspice deck, a KiCad schematic and a DXF drawing. The Python modules convert between them
 through one in-memory `Deck`, run the deck through ngspice, and turn the plant into numeric limits
-that a bench measurement can later be graded against. The Rust crate beside them is a placeholder
-for a bus plugin that does not exist yet.
+that a bench measurement can later be graded against. It has no bus surface (CONTRACTS.md); the
+placeholder Rust crate that stood where a plugin might go was removed on 2026-10-30.
 
 ## The rules it keeps
 
@@ -45,22 +45,20 @@ for a bus plugin that does not exist yet.
 
 ## Where it breaks them
 
-- There is no page: `display.json` names no `app` (it once named a missing `index.html`), so the
-  launcher opens the first entry marker it finds, which here is `Cargo.toml`; the
-  web server answers `.toml` with 404. The softapp has no page a browser can open.
-- `src/main.rs` only prints a line. `CONTRACTS.md` describes a bus mailbox under
-  `APK.audio/System/Protocols/SIMULATION:engine:SPICE/` (`state`, `telemetry`, `command`, …), but
-  nothing in this repository publishes or subscribes to any topic. The `apkaudio-contracts`,
-  `tokio` and `serde` dependencies in `Cargo.toml` are unused.
-- `Cargo.toml:7` reaches `../../../../POD.THICK/NODE.BareMetal/SRC/contracts/rust`, so the crate
-  builds only inside an APK.audio checkout, not from this repository alone.
-- `CONTRACTS.md` points at `APK:PODS/contracts`, which does not exist. The contracts live at
-  the monorepo root `contracts/` and in `PODS/POD.THICK/NODE.BareMetal/SRC/contracts/`, and
-  nothing validates this module against them (it has no `config.ini` for the validator to lint).
-- `conftest.py` records that the tests were once three lanes of the old `.apk.scripts/check.sh`
-  (`spice-io`, `spice-kicad`, `spice-ngspice`). Those lanes are retired, and
-  `.apk.scripts/smoke.ini` does not list this module, so nothing runs the suite automatically.
+- There is no page. `display.json` declares `entry: README.md` (`tech: python`), so the launcher
+  opens the README rather than a file the web server refuses; the tool itself runs from a shell.
+- Nothing runs the suite for you. `./check.sh` is the one command (blocking pure-Python lane,
+  advisory kicad/ngspice lanes); it is run by hand before pushing, as the monorepo's house rule
+  has it, not by CI.
 - `CapturePoint.cp_id` (`signal_path.py:386`) is a free string that does not resolve to the live
   capture-point ids; its own docstring says the two id spaces have not been joined.
-- `examples/av_matrix.py:39` writes into `out/` beside the module, and the repository has no
-  `.gitignore` for it.
+- `examples/av_matrix.py:39` writes into `out/` beside the module (git-ignored).
+
+## Fixtures are the repository's own
+
+Every test input lives in `fixtures/`: `full_matrix_sim.cir.gz` (a frozen copy of the 30x30
+research prototype from DATA.KICAD) and `sample_plant.{cir,dxf}` (what this code writes for the
+suite's sample plant, pinned by `test_io_roundtrip.py`). No test reads another repository's tree.
+EDITORS.CAD.Like.audio vendors `sample_plant.dxf` and proves its DXF reader opens it and saves it
+back out with the `APK_SPICE` deck intact (`src/io/importDxf/spiceDxf.test.ts`), so the two DXF
+writers are held to one file instead of being merged.

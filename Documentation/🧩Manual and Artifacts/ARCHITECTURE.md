@@ -5,9 +5,8 @@
 The OS lists Softapps from `PODS/POD.THIN/OS/system/project-apps.json`, which `walk_project()`
 (`PODS/POD.THIN/WEB.OsApi/SRC/server.py:3842`) builds from the checkout. Under Softapps that walker
 reads `name`, `icon`, `description` and `requires` from `display.json` and opens `entry` if it is
-declared, otherwise the first file in `APP_ENTRY_MARKERS`. This module has no page, so it declares no
-`entry` and no `app`, so it is listed as a `rust` app opening
-`Cargo.toml`, which web-static does not serve. In practice it is used from a shell.
+declared, otherwise the first file in `APP_ENTRY_MARKERS`. This module has no page, so it declares
+`entry: README.md` and `tech: python`: the tile opens the README. In practice it is used from a shell.
 
 From this folder, with Python 3 and optionally `ngspice` and `kicad-cli` on PATH:
 
@@ -18,13 +17,12 @@ python3 convert.py matrix.cir matrix.dxf          # deck -> DXF (deck embedded o
 python3 convert.py matrix.dxf matrix.cir          # DXF written here -> deck
 python3 convert.py matrix.cir --info              # describe, convert nothing
 python3 examples/av_matrix.py                     # the A/V matrix worked example, writes out/
-python3 -m pytest -q                              # the suite
+./check.sh                                        # the suite: blocking lane + advisory kicad/ngspice lanes
 ```
 
 `convert.py` takes `--no-flatten` (keep `.subckt` calls) and `--no-kicad-cli` (geometric reader
 only). `KICAD_CLI` names a non-default `kicad-cli`.
 
-The Rust crate (`cargo run` here) prints one line and exits.
 
 ## Parts
 
@@ -40,11 +38,11 @@ The Rust crate (`cargo run` here) prints one line and exits.
 | Solver runner | `ngspice_run.py` | `run_netlist` (batch ngspice), `parse_wrdata`, `parse_print_stream` fallback, `Result`. |
 | Limits | `test_the_test.py` | `Limit`, `Verdict`, `Case`, `Report`, `run_cases`: grade simulated results against numeric limits. |
 | Worked example | `examples/av_matrix.py` | A two-stage video matrix with a patch bay, run in four routing states. |
-| Tests | `test_convert.py`, `test_io_roundtrip.py`, `test_spice_engine.py`, `conftest.py` | Round trips, parser, KiCad, DXF and solver-agreement tests; `conftest.py` marks the ones needing binaries. |
+| Tests | `test_convert.py`, `test_io_roundtrip.py`, `test_spice_engine.py`, `conftest.py`, `check.sh` | Round trips, parser, KiCad, DXF and solver-agreement tests; `conftest.py` marks the ones needing binaries; `check.sh` runs the three lanes. |
+| Fixtures | `fixtures/` | `full_matrix_sim.cir.gz` (30x30 research netlist, frozen copy), `sample_plant.{cir,dxf}` (what the writers produce; the CAD editor's reader is tested on the .dxf). |
 | Rename records | `renames/*.tsv` | PLAN-44.03 naming passes; historical paths, not locators. |
-| Rust crate | `Cargo.toml`, `src/main.rs` | `apkaudio-plugin-simulation-spice`, a stub binary. |
-| Bus contract | `CONTRACTS.md` | The mailbox a future plugin would keep; not implemented. |
-| Launcher manifest | `display.json` | Name, icon, description, empty `requires`. |
+| Contracts | `CONTRACTS.md` | No bus surface; the file contracts (DXF manifest, `.cir` round trip) and what checks them. |
+| Launcher manifest | `display.json` | Name, icon, description, `entry: README.md`, empty `requires`. |
 
 ## Data flow
 

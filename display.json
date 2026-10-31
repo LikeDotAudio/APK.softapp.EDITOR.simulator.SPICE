@@ -1,6 +1,11 @@
 {
   "name": "SPICE Simulator",
-  "icon": "\u26a1",
-  "description": "SPICE circuit simulation environment.",
-  "requires": {"plugins": [], "services": []}
+  "icon": "⚡",
+  "description": "SPICE signal-path toolchain, run from a checkout: KiCad, ngspice and DXF conversion, batch ngspice runs and limit grading. Opens its README; there is no page.",
+  "requires": {
+    "plugins": [],
+    "services": []
+  },
+  "entry": "README.md",
+  "tech": "python"
 }

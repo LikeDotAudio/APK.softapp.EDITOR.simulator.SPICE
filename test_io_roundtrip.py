@@ -36,11 +36,14 @@ from spice_io import (Card, Deck, _to_float, deck_to_plant,  # noqa: E402
 
 HAVE_KICAD = shutil.which(os.environ.get("KICAD_CLI", "kicad-cli")) is not None
 HAVE_NGSPICE = shutil.which("ngspice") is not None
-# The research prototypes live in the KiCad data stack now; this file sits at
-# PODS/POD.THIN/Softapps/EDITORS/EDITOR.simulator.SPICE, four rungs below PODS/.
-RESEARCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
-                        "POD.THICK", "DATA", "DATA.KICAD", "SRC", "Research",
-                        "Node rendering - ki cad")
+# Fixtures are this repository's own, so the suite runs from any checkout.
+# `full_matrix_sim.cir.gz` is a gzipped copy of the 30x30 research prototype
+# (DATA.KICAD `SRC/Research/Node rendering - ki cad/full_matrix_sim.cir`,
+# copied 2026-10-30) -- a frozen input, not a mirror: the test pins what this
+# code makes of THAT netlist. `sample_plant.{cir,dxf}` are what this code
+# writes for `sample_plant()`; EDITORS.CAD.Like.audio vendors the .dxf to
+# prove its DXF reader opens it with the embedded deck intact.
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
 
 def sample_plant(title="io test"):
@@ -222,14 +225,14 @@ class TestPathTracing(unittest.TestCase):
         self.assertEqual(path.sink.node, "out")
         self.assertEqual(path.sink.z_in, 75.0)
 
-    @unittest.skipUnless(os.path.isdir(RESEARCH), "research netlists not present")
     def test_the_30x30_matrix_reduces_to_the_routes_actually_patched(self):
         """
         11,800 crosspoints, two control rails at 5 V. The interesting answer is
         not the netlist, it is the two paths that are carrying anything.
         """
-        from spice_io import read_netlist
-        deck = read_netlist(os.path.join(RESEARCH, "full_matrix_sim.cir")).flatten()
+        import gzip
+        with gzip.open(os.path.join(FIXTURES, "full_matrix_sim.cir.gz"), "rt") as fh:
+            deck = parse_netlist(fh.read(), source_file="full_matrix_sim.cir").flatten()
         self.assertGreater(len(deck.cards), 10_000)
         paths = deck_to_plant(deck).plant.paths
         self.assertEqual([(p.source.node, p.sink.node) for p in paths],
@@ -237,6 +240,34 @@ class TestPathTracing(unittest.TestCase):
 
 
 class TestDxf(unittest.TestCase):
+    def test_the_committed_fixture_is_what_this_writer_writes(self):
+        """
+        fixtures/sample_plant.dxf is the file the CAD editor's DXF reader is
+        tested against (EDITORS.CAD.Like.audio, spiceDxf.test.ts). If the writer
+        changes, this fails until the fixture is regenerated -- and then the
+        CAD side's copy has to follow, which its own test says.
+        """
+        deck = plant_to_deck(sample_plant())
+        with open(os.path.join(FIXTURES, "sample_plant.cir"), newline="") as fh:
+            self.assertEqual(deck.to_spice(), fh.read())
+        with open(os.path.join(FIXTURES, "sample_plant.dxf"), newline="") as fh:
+            dxf = fh.read()
+        self.assertEqual(deck_to_dxf(deck), dxf)
+        self.assertEqual(extract_netlist(dxf), deck.to_spice())
+
+    def test_the_dxf_is_plain_ascii_group_code_pairs(self):
+        """What any DXF reader needs: ASCII, code/value pairs, sections closed, EOF."""
+        with open(os.path.join(FIXTURES, "sample_plant.dxf"), newline="") as fh:
+            dxf = fh.read()
+        self.assertTrue(dxf.isascii())
+        lines = dxf.split("\n")[:-1]
+        self.assertEqual(len(lines) % 2, 0)
+        for code in lines[0::2]:
+            self.assertTrue(code.strip().lstrip("-").isdigit(), code)
+        pairs = list(zip(lines[0::2], lines[1::2]))
+        self.assertEqual(pairs.count(("0", "SECTION")), pairs.count(("0", "ENDSEC")))
+        self.assertEqual(pairs[-1], ("0", "EOF"))
+
     def test_drawing_carries_its_own_netlist(self):
         deck = plant_to_deck(sample_plant())
         dxf = deck_to_dxf(deck)

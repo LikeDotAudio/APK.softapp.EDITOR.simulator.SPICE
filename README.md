@@ -3,8 +3,8 @@
 A signal-path SPICE toolchain in plain Python: it factors a plant's signal path (cables, patch
 points, crosspoints, terminated destinations) into an ngspice deck, converts any circuit between
 ngspice, KiCad `.kicad_sch` and DXF through one `Deck`, runs ngspice in batch mode, and grades the
-result against numeric limits. A stub Rust crate stands where a bus plugin would go. It runs from a
-checkout; no page is served.
+result against numeric limits. It has no bus surface ([CONTRACTS.md](CONTRACTS.md)). It runs from a
+checkout; no page is served. Run the suite with `./check.sh`.
 
 - [Principles](Documentation/🏛Philosophy/PRINCIPLES.md) — the rules it keeps, and where it breaks them.
 - [Architecture](Documentation/🧩Manual and Artifacts/ARCHITECTURE.md) — how to run it, its parts, and how a circuit flows through them.
