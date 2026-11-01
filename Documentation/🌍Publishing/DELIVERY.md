@@ -32,3 +32,6 @@
 - **CONTRACTS.md tells the truth** — rewritten as "No bus surface today" plus the file contracts it does keep (the DXF `APK_SPICE` manifest, the `.cir` round trip, the KiCad netlist) and what checks each; the `SIMULATION:engine:SPICE` and `APK:PODS/contracts` names are gone.
 - **The CAD editor opens what this writes** — `fixtures/sample_plant.{cir,dxf}` are pinned to the writers by `test_io_roundtrip.py` (`TestDxf`: fixture equals writer output; plain-ASCII code/value pairs, sections closed, EOF). EDITORS.CAD.Like.audio vendors the .dxf and tests that its reader opens it, keeps the deck on `APK_SPICE`, and saves it back out with the deck intact (`src/io/importDxf/spiceDxf.test.ts`, which also byte-compares with this repo's fixture when checked out beside it). Verified: `./check.sh`; CAD `npm test`.
 - **DS-01 display.json declares entry and tech** (from the SDK/contracts audit) — delivered with "Rust stub removed" above: `"tech": "python"`, `"entry": "README.md"` (the toolchain has several CLIs — `convert.py`, `examples/`, `check.sh` — and the README is where they are explained; web-static refuses `.py`). `OS/system/project-apps.json` still lists `Cargo.toml` until it is regenerated (handoff filed).
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
