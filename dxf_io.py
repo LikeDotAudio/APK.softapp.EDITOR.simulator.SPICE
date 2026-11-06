@@ -209,9 +209,15 @@ def _ranks(deck: Deck) -> Dict[str, int]:
 
 
 def deck_to_dxf(deck: Deck, open_switch_controls: Optional[Dict[str, float]] = None,
-                flatten: bool = True, embed: bool = True) -> str:
+                flatten: bool = True, embed: bool = True, with_ifc: bool = False) -> str:
     """
     Draw any deck: one box per card, columns by signal rank, nets as labels.
+
+    `with_ifc` also puts the deck's IFC model (ifc_io.deck_model: every card,
+    terminal and net with its GlobalId, entity, APK_SpiceCard set and STEP line)
+    on the hidden APK_IFC layer, one POINT per object at its box, in XDATA
+    (apk-ifc-dxf/1, vendor/apkaudio_contracts/ifc_dxf.py, ROAD-3598). A reader
+    that ignores that layer sees the same drawing; convert.py writes it so.
 
     `open_switch_controls` is node -> volts. When given, a switch whose control
     is below threshold is drawn on SIG_OPEN in red with its knife blade lifted,
@@ -276,8 +282,13 @@ def deck_to_dxf(deck: Deck, open_switch_controls: Optional[Dict[str, float]] = N
     if embed:
         body.append(manifest_entities(deck.to_spice(), widest_x + COL_W, 0.0))
 
-    return ("0\nSECTION\n2\nHEADER\n0\nENDSEC\n" + _header()
+    text = ("0\nSECTION\n2\nHEADER\n0\nENDSEC\n" + _header()
             + "0\nSECTION\n2\nENTITIES\n" + "".join(body) + "0\nENDSEC\n0\nEOF\n")
+    if not with_ifc:
+        return text
+    from ifc_io import ifc_blobs                                         # noqa: PLC0415
+    from vendor.apkaudio_contracts.ifc_dxf import add_ifc_to_dxf         # noqa: PLC0415
+    return add_ifc_to_dxf(text, ifc_blobs(deck, flatten=False))
 
 
 def write_dxf(deck: Deck, path: str, **kwargs) -> str:

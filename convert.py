@@ -10,11 +10,13 @@ One command between the three representations of the same circuit.
 
     ngspice deck   .cir .net .sp .spice .ckt
     KiCad sheet    .kicad_sch
-    CAD drawing    .dxf
+    CAD drawing    .dxf   (its IFC model on the hidden APK_IFC layer)
+    IFC model      .ifc   (written only: IFC4X3_ADD2, ifc_io.py)
 
     python3 convert.py matrix.kicad_sch matrix.cir      # spice the KiCad
     python3 convert.py matrix.cir       matrix.kicad_sch
     python3 convert.py matrix.cir       matrix.dxf
+    python3 convert.py matrix.cir       matrix.ifc
     python3 convert.py matrix.dxf       matrix.cir
     python3 convert.py matrix.cir       --info
 
@@ -54,9 +56,11 @@ def _format_of(path: str) -> str:
         return "kicad"
     if ext == ".dxf":
         return "dxf"
+    if ext == ".ifc":
+        return "ifc"
     raise SystemExit(f"unknown format for {path!r} "
                      f"(expected one of: {', '.join(sorted(SPICE_EXT))}, "
-                     ".kicad_sch, .dxf)")
+                     ".kicad_sch, .dxf, .ifc)")
 
 
 def load(path: str, use_cli: bool = True) -> Deck:
@@ -70,6 +74,8 @@ def load(path: str, use_cli: bool = True) -> Deck:
             print(f"  ! {warning}", file=sys.stderr)
         print(f"  read via {result.route}", file=sys.stderr)
         return result.deck
+    if kind == "ifc":
+        raise SystemExit(f"{path!r}: .ifc is written, not read (the deck is in the .cir or the .dxf)")
     from dxf_io import read_dxf                                          # noqa: PLC0415
     return read_dxf(path)
 
@@ -89,10 +95,15 @@ def save(deck: Deck, path: str, flatten: bool = True) -> None:
         for warning in result.warnings:
             print(f"  ! {warning}", file=sys.stderr)
         return
+    if kind == "ifc":
+        from ifc_io import write_ifc                                     # noqa: PLC0415
+        write_ifc(deck, path, flatten=flatten)
+        return
     from dxf_io import write_dxf                                         # noqa: PLC0415
     controls = {c.nodes[0]: _volts(c.value) for c in deck.sources()
                 if c.nodes and c.nodes[0] in deck.control_nodes()}
-    write_dxf(deck, path, open_switch_controls=controls, flatten=flatten)
+    # the drawing carries its IFC model on the hidden APK_IFC layer (ROAD-3598)
+    write_dxf(deck, path, open_switch_controls=controls, flatten=flatten, with_ifc=True)
 
 
 def _volts(value: str) -> float:
