@@ -25,6 +25,12 @@
   A `DATABASE.server.SQL` rebuild is no longer needed for Softapps since PLAN-3421.01. Commit in
   this repository, then bump the submodule pointer in APK.audio.
 
+## Delivered 2026-11-06
+
+From this repository's own commits (the commit message is the record):
+
+- convert.py writes .ifc; the DXF carries the deck's IFC on the hidden APK_IFC layer (ROAD-3598) (`d6e6378`)
+
 ## Delivered from the 2026-10-30 audit
 
 - **One command runs the suite** — `./check.sh`: the blocking pure-Python lane, then the kicad and ngspice lanes when their binaries are on PATH (advisory; `--strict` blocks). `conftest.py`'s header now names it. The tests no longer read DATA.KICAD by a four-level path: `fixtures/full_matrix_sim.cir.gz` is a frozen copy of the 30x30 research netlist. Verified: `./check.sh` — 44 blocking, 15 kicad, 20 ngspice, all passed.
