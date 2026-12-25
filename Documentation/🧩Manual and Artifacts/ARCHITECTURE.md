@@ -3,7 +3,7 @@
 ## Using it
 
 The OS lists Softapps from `PODS/POD.THIN/OS/system/project-apps.json`, which `walk_project()`
-(`PODS/POD.THIN/WEB.OsApi/SRC/server.py:3842`) builds from the checkout. Under Softapps that walker
+(`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`) builds from the checkout. Under Softapps that walker
 reads `name`, `icon`, `description` and `requires` from `display.json` and opens `entry` if it is
 declared, otherwise the first file in `APP_ENTRY_MARKERS`. This module has no page, so it declares
 `entry: README.md` and `tech: python`: the tile opens the README. In practice it is used from a shell.
@@ -30,9 +30,10 @@ only). `KICAD_CLI` names a non-default `kicad-cli`.
 | :-- | :-- | :-- |
 | Signal-path model | `signal_path.py` | `Element`, `Block` factories (`cable`, `coax`, `patch_point`, `pad`, `rc_lowpass`, `crosspoint`), `Source`, `Sink`, `Path`, `Meta`, `CapturePoint`, `Plant`; emits a netlist with a `wrdata` control block. |
 | Deck reader/writer | `spice_io.py` | `Card`, `Subckt`, `Deck`; `parse_netlist`, `read_netlist`, `write_netlist`; `plant_to_deck`, `deck_to_plant` with `PlantImport.exact`. |
-| KiCad bridge | `kicad_io.py` | `deck_to_kicad_sch` / `write_kicad_sch`; `kicad_sch_to_deck` / `read_kicad_sch` via kicad-cli or the geometric S-expression reader. |
-| KiCad symbols | `kicad_symbols.py` | Bundled `lib_symbols` text and pin positions for 23 stock symbols (R, C, L, D, sources, switch, transmission line, ten transistors). |
+| KiCad bridge | `kicad_io.py` (the door), `kicad_export.py`, `kicad_import.py`, `kicad_sexp.py` | `deck_to_kicad_sch` / `write_kicad_sch`; `kicad_sch_to_deck` / `read_kicad_sch` via kicad-cli or the geometric S-expression reader. |
+| KiCad symbols | `kicad_symbols.py`, `kicad_symbols.kicad_sym` | Bundled `lib_symbols` text and pin positions for 23 stock symbols (R, C, L, D, sources, switch, transmission line, ten transistors). |
 | DXF bridge | `dxf_io.py` | `deck_to_dxf` / `write_dxf` with the `APK_SPICE` manifest layer; `dxf_to_deck` / `read_dxf`. |
+| IFC bridge | `ifc_io.py`, `vendor/apkaudio_contracts/` | `deck_model`: the deck as IFC objects, for `.ifc` output and the DXF `APK_IFC` layer. |
 | Plant drawing | `netlist_to_dxf.py` | `plant_to_dxf`: a layered DXF of a `Plant`, one path per row, coloured by signal state. |
 | Converter CLI | `convert.py` | `load`, `save`, `describe`, `main`: any of the three formats to any other. |
 | Solver runner | `ngspice_run.py` | `run_netlist` (batch ngspice), `parse_wrdata`, `parse_print_stream` fallback, `Result`. |

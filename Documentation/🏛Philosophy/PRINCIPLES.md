@@ -24,18 +24,18 @@ placeholder Rust crate that stood where a plugin might go was removed on 2026-10
    writes holds the deck as text on the `APK_SPICE` layer (`dxf_io.py:50`). A DXF without that
    layer raises `NoManifestError` (`dxf_io.py:308`) instead of being reconstructed from lines.
 5. **KiCad's own netlister defines a schematic.** `kicad_sch_to_deck` uses `kicad-cli` when it is
-   on PATH (`kicad_io.py:653`) and falls back to the geometric reader with a warning that says so
-   (`kicad_io.py:655`, `kicad_io.py:658`). An element letter with no honest two-terminal symbol is
-   reported as skipped (`_why_skipped`, `kicad_io.py:257`), not drawn as something else.
+   on PATH (`kicad_import.py:55`) and falls back to the geometric reader with a warning that says so
+   (`kicad_import.py:60`, `kicad_import.py:64`). An element letter with no honest two-terminal symbol is
+   reported as skipped (`_why_skipped`, `kicad_export.py:147`), not drawn as something else.
 6. **A recovered plant says how it was recovered.** `PlantImport.exact` (`spice_io.py:552`) is
    true only when the deck carried this code's own structure comments; a traced foreign deck comes
    back as `generic` blocks and is reported as such.
 7. **A schematic opens on a machine without KiCad.** The stock symbols are bundled in
-   `kicad_symbols.py` (`LIB_SYMBOLS`, `kicad_symbols.py:76`) rather than read from a KiCad install.
+   `kicad_symbols.py` (`LIB_SYMBOLS`, `kicad_symbols.py:120`, read from `kicad_symbols.kicad_sym`) rather than read from a KiCad install.
 8. **Standard library only.** No module imports anything outside the Python standard library and
    its siblings (for example `signal_path.py:45`-`signal_path.py:49`, `kicad_io.py:51`-`kicad_io.py:64`).
    ngspice and kicad-cli are external binaries found on PATH (`ngspice_run.py:38`,
-   `kicad_io.py:66`).
+   `kicad_import.py:32`).
 9. **A test that needs an external binary says so.** `conftest.py:36` maps `ngspice` and
    `kicad-cli` to pytest marks, so the pure-Python two thirds of the suite can run anywhere and the
    rest is skipped, not failed, where the binaries are missing.

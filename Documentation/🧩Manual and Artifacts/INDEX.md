@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | EDITOR.simulator.SPICE architecture |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.EDITOR.simulator.SPICE — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | Operator manual: SPICE Simulator |
 | [SMOKE.md](SMOKE.md) | Smoke test — EDITOR.simulator.SPICE |
 <!-- /wiki:index -->
